@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Long Argument · Logical Positivism and its Failure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d11; --bg2:#111219; --panel:#15171f; --panel2:#191c25;
+  --line:#2a2d39; --line2:#363a48;
+  --ink:#ece8db; --ink2:#c9c5b8; --muted:#8d897d;
+  --gold:#d4af43; --gold-soft:#e3c869; --gold-dim:#9c8333;
+
+  /* branch colours */
+  --b1:#d8a93f; --b1d:#5a4815;   /* The Dream — gold */
+  --b2:#d76a6a; --b2d:#5c2626;   /* The Cracks — crimson */
+  --b3:#4fb0a6; --b3d:#1d4a46;   /* The Rescue — teal */
+  --b4:#a98fd6; --b4d:#3d3258;   /* The Earthquake — violet */
+  --b5:#8fb872; --b5d:#324527;   /* The Aftermath — sage */
+
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(212,175,67,.07), transparent 60%),
+    radial-gradient(1000px 600px at -5% 30%, rgba(169,143,214,.05), transparent 55%),
+    var(--bg);
+  color:var(--ink); font-family:var(--sans); font-weight:300;
+  line-height:1.62; letter-spacing:.005em; padding-bottom:120px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* ---------- top nav ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(12,13,17,.86);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:1080px;margin:0 auto;padding:11px 26px;display:flex;
+  align-items:center;gap:18px;flex-wrap:wrap}
+.topbar .brand{font-family:var(--serif);font-size:1.18rem;color:var(--gold-soft);
+  font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.topbar nav a{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--ink2);text-decoration:none;padding:5px 10px;border:1px solid transparent;
+  border-radius:20px;transition:.2s}
+.topbar nav a:hover{color:var(--gold-soft);border-color:var(--line2)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.76rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-weight:700;line-height:.98;
+  font-size:clamp(2.9rem,7vw,5.6rem);color:var(--ink);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:500;display:block;
+  font-size:.62em;margin-top:.12em}
+.hero .lede{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);
+  color:var(--ink2);max-width:760px;margin-top:26px;line-height:1.45}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:.84rem;color:var(--muted)}
+.hero .meta b{color:var(--ink);font-weight:500}
+.prepared{display:inline-block;margin-top:26px;padding:7px 18px;border:1px solid var(--gold-dim);
+  border-radius:30px;color:var(--gold-soft);font-size:.86rem;letter-spacing:.04em}
+
+/* ---------- section scaffolding ---------- */
+section{padding:60px 0 10px}
+.sec-tag{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  font-weight:600;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sec-tag::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.sec-title{font-family:var(--serif);font-size:clamp(2rem,4vw,2.9rem);font-weight:600;
+  color:var(--ink);line-height:1.05;margin-bottom:18px}
+.narr{font-size:1.04rem;color:var(--ink2);max-width:880px;margin-bottom:14px;font-weight:300}
+.narr.big{font-family:var(--serif);font-size:1.32rem;font-style:italic;color:var(--ink);line-height:1.5}
+.narr b,.card b{color:var(--gold-soft);font-weight:500}
+
+/* ---------- central question banner ---------- */
+.central{position:relative;margin:30px 0 10px;padding:34px 34px 34px 40px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(212,175,67,.10),rgba(212,175,67,.02));
+  border:1px solid var(--gold-dim);overflow:hidden}
+.central::before{content:"?";position:absolute;right:18px;top:-24px;font-family:var(--serif);
+  font-size:11rem;color:rgba(212,175,67,.10);font-weight:700;line-height:1}
+.central .lab{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.central .q{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.1rem);font-style:italic;
+  color:var(--ink);line-height:1.32;position:relative;z-index:2;max-width:820px}
+
+/* ---------- mind map ---------- */
+.map{margin:26px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);
+  padding:30px 24px;overflow-x:auto}
+.map svg{display:block;margin:0 auto;max-width:100%;height:auto}
+
+.map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.lg{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink2);
+  padding:5px 13px;border-radius:30px;border:1px solid var(--line2);background:var(--panel)}
+.lg .dot{width:11px;height:11px;border-radius:50%}
+
+/* ---------- branch headers ---------- */
+.branch{padding-top:54px}
+.branch-head{display:flex;align-items:flex-start;gap:18px;padding:22px 24px;border-radius:14px;
+  border:1px solid var(--bc-d);background:linear-gradient(110deg,var(--bc-bg),transparent);
+  border-left:5px solid var(--bc);margin-bottom:8px}
+.branch-num{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--bc);line-height:.9;min-width:54px}
+.branch-head h3{font-family:var(--serif);font-size:1.9rem;font-weight:600;color:var(--ink);line-height:1.05}
+.branch-head .sub{color:var(--bc);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;margin-bottom:6px;display:block}
+.branch-head p{color:var(--ink2);font-size:.97rem;margin-top:8px;max-width:760px}
+
+.bridge{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--gold-soft);
+  border-left:2px solid var(--gold-dim);padding:4px 0 4px 20px;margin:26px 0 8px;max-width:840px;line-height:1.45}
+
+/* ---------- concept cards ---------- */
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-left:4px solid var(--bc);border-radius:12px;
+  background:var(--panel);overflow:hidden;transition:.25s;position:relative}
+.card:hover{border-color:var(--bc);background:var(--panel2);transform:translateX(2px)}
+.card .top{padding:16px 20px 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card .cnum{font-family:var(--serif);font-size:1.1rem;color:var(--bc);font-weight:700;
+  border:1px solid var(--bc-d);border-radius:7px;padding:1px 9px;min-width:34px;text-align:center}
+.card h4{font-family:var(--serif);font-size:1.42rem;font-weight:600;color:var(--ink);line-height:1.1}
+.card .who{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bc);
+  font-weight:600;margin-left:auto;align-self:center}
+.card .body{padding:6px 20px 18px}
+.row{display:grid;grid-template-columns:108px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--line);align-items:start}
+.row:first-child{border-top:none}
+.rk{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
+.rv{font-size:.97rem;color:var(--ink2)}
+.rv.def{color:var(--ink);font-weight:400}
+.eg{font-style:italic;color:var(--ink2)}
+.exam{background:rgba(212,175,67,.05);border:1px solid var(--bc-d);border-radius:9px;
+  padding:11px 14px;margin-top:4px}
+.exam .qline{color:var(--gold-soft);font-size:.93rem;margin-bottom:7px}
+.exam .qline b{color:var(--gold);font-style:normal}
+.exam .ans{font-size:.93rem;color:var(--ink2);border-top:1px dotted var(--bc-d);padding-top:7px}
+.exam .ans b{color:var(--bc);font-weight:600}
+
+/* ---------- mistakes ---------- */
+.mistake{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+.mistake .mh{display:flex;gap:12px;align-items:center;padding:13px 18px;
+  background:linear-gradient(90deg,rgba(215,106,106,.10),transparent);border-bottom:1px solid var(--line)}
+.mistake .x{color:var(--b2);font-size:1.2rem;font-weight:700;border:1px solid var(--b2d);
+  border-radius:6px;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.mistake .mh h4{font-family:var(--serif);font-size:1.24rem;color:var(--ink);font-weight:600}
+.mistake .mb{padding:14px 18px;display:grid;gap:10px}
+.mistake .why,.mistake .fix{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:.95rem}
+.mistake .lab{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding-top:2px}
+.mistake .why .lab{color:var(--b2)}
+.mistake .fix .lab{color:var(--b3)}
+.mistake .fix{border-top:1px dashed var(--line);padding-top:10px}
+.mistake .why .t{color:var(--ink2)}
+.mistake .fix .t{color:var(--ink)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+caption{caption-side:top;text-align:left;font-family:var(--serif);font-style:italic;
+  font-size:1.2rem;color:var(--gold-soft);padding:14px 16px 4px}
+th{background:var(--bg2);color:var(--gold);text-align:left;font-weight:600;font-size:.74rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:11px 15px;border-bottom:1px solid var(--line2)}
+td{padding:11px 15px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.013)}
+td b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:.68rem;padding:1px 8px;border-radius:20px;font-weight:600;
+  letter-spacing:.04em;white-space:nowrap}
+
+/* ---------- checklist ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:18px}
+.check-col{border:1px solid var(--line);border-top:3px solid var(--bc);border-radius:12px;
+  background:var(--panel);padding:18px 18px 14px}
+.check-col h4{font-family:var(--serif);font-size:1.3rem;color:var(--ink);font-weight:600;margin-bottom:4px}
+.check-col .cc-sub{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bc);font-weight:600;margin-bottom:12px}
+.check-col ul{list-style:none;display:grid;gap:9px}
+.check-col li{display:flex;gap:10px;font-size:.93rem;color:var(--ink2);line-height:1.4}
+.check-col li .bx{flex:none;width:16px;height:16px;border:1.5px solid var(--bc);border-radius:4px;margin-top:3px}
+
+/* one-line takeaway */
+.takeaway{margin:40px 0 0;padding:30px 34px;border-radius:14px;text-align:center;
+  background:linear-gradient(135deg,rgba(212,175,67,.12),rgba(169,143,214,.06));
+  border:1px solid var(--gold-dim)}
+.takeaway .lab{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.takeaway p{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.7rem);
+  color:var(--ink);line-height:1.45;max-width:860px;margin:0 auto}
+
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.84rem;text-align:center}
+footer b{color:var(--gold-soft);font-weight:500}
+
+/* reveal */
+.rv-anim{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv-anim.in{opacity:1;transform:none}
+
+@media(max-width:640px){
+  .row{grid-template-columns:1fr;gap:3px}
+  .rk{padding-top:0}
+  .mistake .why,.mistake .fix{grid-template-columns:1fr;gap:3px}
+  .hero{padding:48px 0 26px}
+  .branch-num{font-size:2rem;min-width:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <span class="brand">The Long Argument</span>
+    <nav>
+      <a href="#map">Big Picture</a>
+      <a href="#b1">1·Dream</a>
+      <a href="#b2">2·Cracks</a>
+      <a href="#b3">3·Rescue</a>
+      <a href="#b4">4·Earthquake</a>
+      <a href="#b5">5·Aftermath</a>
+      <a href="#mistakes">Pitfalls</a>
+      <a href="#tables">Tables</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">History &amp; Methods in Psychology · Lecture Notes</div>
+    <h1>Logical Positivism<em>— and its long failure</em></h1>
+    <p class="lede">One argument, running across a century: can we write down a single rule that tells real science apart from pretenders? Watch the rule get built, get broken, get rebuilt, and finally dissolve into something far more human.</p>
+    <div class="meta">
+      <span><b>Chapter</b> · Philosophy of Science (1)</span>
+      <span><b>Spine of the story</b> · the demarcation criterion</span>
+      <span><b>Read</b> · top to bottom, as one narrative</span>
+    </div>
+    <div class="prepared">Prepared for Sezen — by your professor</div>
+  </div>
+</header>
+
+<!-- ============ 0A + 0  BIG PICTURE ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-tag">0 · The Big Picture — how everything connects</div>
+    <h2 class="sec-title">The whole chapter is a single quarrel</h2>
+    <p class="narr">Sezen, do not read this chapter as a list of philosophers. Read it as one continuous argument with a single thread running through it. Everything — every name, every term — is a move in one debate. Here is that debate, stated plainly:</p>
+
+    <div class="central">
+      <div class="lab">The central question</div>
+      <div class="q">Can we state, once and for all, a universal and timeless rule — a “demarcation criterion” — that separates genuine science from pseudo-science, with nothing left to taste, history, or social context?</div>
+    </div>
+
+    <p class="narr" style="margin-top:24px">The positivists said <b>yes</b>, and built a rule. Their own honesty exposed its cracks. Popper tried to repair it. Kuhn replaced the whole picture. The survivors tried to rescue rationality from the rubble. That arc has five stages — and those five stages are the five branches of everything below. Each branch has a colour; keep the colours in mind and the structure will hold itself together.</p>
+
+    <!-- MIND MAP SVG -->
+    <div class="map">
+      <svg viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map of the chapter">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#1c1d27"/><stop offset="100%" stop-color="#0f1015"/>
+          </radialGradient>
+        </defs>
+        <!-- connectors -->
+        <g stroke-width="2" fill="none" opacity=".75">
+          <path d="M460,235 C300,150 215,120 150,96" stroke="#d8a93f"/>
+          <path d="M460,235 C320,300 230,350 150,372" stroke="#d76a6a"/>
+          <path d="M460,235 C560,120 640,96 765,84" stroke="#4fb0a6"/>
+          <path d="M460,235 C600,210 700,210 800,212" stroke="#a98fd6"/>
+          <path d="M460,235 C600,330 690,372 780,388" stroke="#8fb872"/>
+        </g>
+        <!-- core -->
+        <circle cx="460" cy="235" r="86" fill="url(#core)" stroke="#d4af43" stroke-width="2"/>
+        <text x="460" y="218" text-anchor="middle" fill="#d4af43" font-family="'Cormorant Garamond',serif" font-size="20" font-weight="700">DEMARCATION</text>
+        <text x="460" y="242" text-anchor="middle" fill="#ece8db" font-family="'DM Sans',sans-serif" font-size="10.5">Science vs.</text>
+        <text x="460" y="257" text-anchor="middle" fill="#ece8db" font-family="'DM Sans',sans-serif" font-size="10.5">pseudo-science?</text>
+
+        <!-- branch nodes -->
+        <!-- 1 -->
+        <g>
+          <rect x="20" y="56" width="180" height="62" rx="10" fill="#15171f" stroke="#d8a93f" stroke-width="1.6"/>
+          <text x="34" y="80" fill="#d8a93f" font-family="'DM Sans'" font-size="9.5" font-weight="700" letter-spacing="1">1 · THE DREAM</text>
+          <text x="34" y="98" fill="#ece8db" font-family="'Cormorant Garamond',serif" font-size="14.5" font-weight="600">Logical Positivism</text>
+          <text x="34" y="112" fill="#8d897d" font-family="'DM Sans'" font-size="8.5">verify · observe · unify</text>
+        </g>
+        <!-- 2 -->
+        <g>
+          <rect x="20" y="332" width="180" height="62" rx="10" fill="#15171f" stroke="#d76a6a" stroke-width="1.6"/>
+          <text x="34" y="356" fill="#d76a6a" font-family="'DM Sans'" font-size="9.5" font-weight="700" letter-spacing="1">2 · THE CRACKS</text>
+          <text x="34" y="374" fill="#ece8db" font-family="'Cormorant Garamond',serif" font-size="14.5" font-weight="600">No neutral seeing</text>
+          <text x="34" y="388" fill="#8d897d" font-family="'DM Sans'" font-size="8.5">Wittgenstein·Sellars·Quine·Hanson</text>
+        </g>
+        <!-- 3 -->
+        <g>
+          <rect x="700" y="44" width="200" height="62" rx="10" fill="#15171f" stroke="#4fb0a6" stroke-width="1.6"/>
+          <text x="714" y="68" fill="#4fb0a6" font-family="'DM Sans'" font-size="9.5" font-weight="700" letter-spacing="1">3 · THE RESCUE</text>
+          <text x="714" y="86" fill="#ece8db" font-family="'Cormorant Garamond',serif" font-size="14.5" font-weight="600">Popper · falsify it</text>
+          <text x="714" y="100" fill="#8d897d" font-family="'DM Sans'" font-size="8.5">conjecture &amp; refutation</text>
+        </g>
+        <!-- 4 -->
+        <g>
+          <rect x="708" y="182" width="192" height="62" rx="10" fill="#15171f" stroke="#a98fd6" stroke-width="1.6"/>
+          <text x="722" y="206" fill="#a98fd6" font-family="'DM Sans'" font-size="9.5" font-weight="700" letter-spacing="1">4 · THE EARTHQUAKE</text>
+          <text x="722" y="224" fill="#ece8db" font-family="'Cormorant Garamond',serif" font-size="14.5" font-weight="600">Kuhn · paradigms</text>
+          <text x="722" y="238" fill="#8d897d" font-family="'DM Sans'" font-size="8.5">history · incommensurability</text>
+        </g>
+        <!-- 5 -->
+        <g>
+          <rect x="700" y="356" width="200" height="62" rx="10" fill="#15171f" stroke="#8fb872" stroke-width="1.6"/>
+          <text x="714" y="380" fill="#8fb872" font-family="'DM Sans'" font-size="9.5" font-weight="700" letter-spacing="1">5 · THE AFTERMATH</text>
+          <text x="714" y="398" fill="#ece8db" font-family="'Cormorant Garamond',serif" font-size="14.5" font-weight="600">Salvaging reason</text>
+          <text x="714" y="412" fill="#8d897d" font-family="'DM Sans'" font-size="8.5">Lakatos·Feyerabend·Laudan</text>
+        </g>
+      </svg>
+      <div class="map-legend">
+        <span class="lg"><span class="dot" style="background:var(--b1)"></span>1 · The Dream</span>
+        <span class="lg"><span class="dot" style="background:var(--b2)"></span>2 · The Cracks</span>
+        <span class="lg"><span class="dot" style="background:var(--b3)"></span>3 · The Rescue</span>
+        <span class="lg"><span class="dot" style="background:var(--b4)"></span>4 · The Earthquake</span>
+        <span class="lg"><span class="dot" style="background:var(--b5)"></span>5 · The Aftermath</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:26px">
+      <table>
+        <caption>Why this matters — scientifically &amp; for you as a psychologist</caption>
+        <thead><tr><th style="width:24%">Question</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td><b>Scientifically</b></td><td>It asks what science <i>is</i>. If we cannot define the boundary, we cannot say why chemistry beats alchemy, Einstein beats Newton, or cognitive psychology beats behaviourism — nor expose ideology dressed as science.</td></tr>
+          <tr><td><b>For psychology</b></td><td>The "objective data, neutral observation, accumulating facts" picture you absorbed in methods training <b>is</b> the positivist picture. This chapter audits the assumptions underneath your own discipline — and behaviourism is its cautionary tale.</td></tr>
+          <tr><td><b>Broader field</b></td><td>The collapse of demarcation feeds straight into the next chapters: relativism, social constructivism, hermeneutics and pragmatism all grow from the seeds planted here (Wittgenstein, Kuhn).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1 INTRO ============ -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-tag">1 · High-Yield Exam Concepts — the connected story</div>
+    <h2 class="sec-title">Now we walk the argument, branch by branch</h2>
+    <p class="narr">What follows are the ~38 concepts most likely to be examined, each with a definition, plain explanation, example, and an exam application with a model answer. But they are <b>not</b> isolated flashcards. Read the italic gold <b>bridges</b> between concepts — they carry the story forward, showing how each idea forces the next. The argument only makes sense as a chain.</p>
+  </div>
+</section>
+
+<!-- ============ BRANCH 1 ============ -->
+<section class="branch" id="b1" style="--bc:var(--b1);--bc-d:var(--b1d);--bc-bg:rgba(216,169,63,.08)">
+  <div class="wrap">
+    <div class="branch-head">
+      <div class="branch-num">1</div>
+      <div>
+        <span class="sub">The Dream · gold</span>
+        <h3>Logical Positivism &amp; the Received View</h3>
+        <p>The ambition: a precise, scientific philosophy that grounds all knowledge in observable fact plus logic — and thereby draws a clean line around science. Every later branch is a reaction to what gets built here.</p>
+      </div>
+    </div>
+
+    <div class="bridge">It begins with a craving for certainty. To understand everything that breaks, you must first feel what the positivists were trying to protect.</div>
+
+    <div class="cards">
+
+      <div class="card"><div class="top"><span class="cnum">1</span><h4>Demarcation criterion</h4><span class="who">The holy grail</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A universal, ahistoric, general rule for distinguishing science from pseudo-science, applicable almost algorithmically — leaving nothing to taste, judgement, or social/historical factors.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">It must double as a yardstick of progress: it should tell us why one theory counts as better science than another. The whole chapter is the rise and fall of attempts to write this rule.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"Is astrology science?" A demarcation criterion is the test you would apply to answer without appealing to mere opinion.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Define a demarcation criterion and explain why it mattered to the Vienna Circle."</div><div class="ans"><b>Model:</b> A demarcation criterion is a universal, ahistoric rule separating science from pseudo-science. For the Vienna Circle, working amid post-WWI Vienna's nationalism, it was a way to deny vicious ideologies the authority of "science" — politically, a bulwark against barbarism.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">2</span><h4>Logical positivism &amp; the Vienna Circle</h4><span class="who">1920s–60s</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Also "logical empiricism." The view that science consists of statements describing positive, observable facts plus the logical relations between them — dominant from the 1920s to 1960s.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Built by the <i>Wiener Kreis</i> (Carnap, Neurath, Feigl…), hard-nosed scientists and logicians. When the Nazis rose they emigrated to the USA, where the movement reshaped American philosophy. Almost nobody uses the label today — yet working scientists still largely think this way.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">The "data → theory → confirmation" model in any methods textbook is positivism's living legacy.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why is logical positivism still relevant if no one identifies as one?"</div><div class="ans"><b>Model:</b> Because the everyday scientific consensus about objective data, theory and confirmation still reflects its basic commitments — it is the unspoken "received view" of how science works.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">But how do you keep the line clean? The Circle's answer was a single, radical principle about meaning itself.</div>
+
+      <div class="card"><div class="top"><span class="cnum">3</span><h4>Verifiability principle</h4><span class="who">The central dogma</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">The meaning of a statement <i>is</i> its method of verification. If a sentence cannot specify how it could be shown true or false, it is not false — it is literally meaningless ("non-sense").</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This is the engine of demarcation: it disqualifies metaphysics, theology and "the spirit of the age" in one stroke. A meaningful claim can still be factually <i>wrong</i>; a meaningless one cannot even be wrong.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"The liquid turned red" — verifiable, meaningful. "God is love" — no specifiable test, therefore nonsense, not even false.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why does verificationism call 'God is love' meaningless rather than false?"</div><div class="ans"><b>Model:</b> Because meaning equals method of verification. With no conditions that could confirm or refute it, the sentence has no factual content at all — it falls outside the true/false space entirely.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">A problem appears immediately: science is full of things you cannot see — electrons, personality, gravity. Abandoning them as "meaningless" is absurd. The patch came in two parts.</div>
+
+      <div class="card"><div class="top"><span class="cnum">4</span><h4>Observation statements (Protokollsätze)</h4><span class="who">The bedrock</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Basic protocol sentences reporting elementary, directly observed facts (a meter reading, a colour, a rat's lever-presses) — the foundation on which all knowledge is supposedly built.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This commits positivism to <b>empiricism</b>: the senses give us pure access to the world, and these reports are the honest currency against which every theoretical claim must be paid out.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"The needle points to 4.2" — a protocol statement; theory-free, or so it was hoped.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What role do observation statements play in the received view?"</div><div class="ans"><b>Model:</b> They are the empirical bedrock: theoretical claims are legitimate only if cashable into them. This is precisely the assumption later attacked as the impossible "neutral observation."</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">5</span><h4>Correspondence rules</h4><span class="who">The patch for theory</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Logical bridges that define unobservable theoretical terms in terms of possible observations, tying them (indirectly) to the empirical base.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">They rescue "electron" and "intelligence" from the meaningless bin by recasting them as observation statements. Terms that <i>cannot</i> be connected to observation at all must be purged from the theory.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"Intelligence is a score on an IQ test"; "temperature is what a thermometer measures."</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What problem do correspondence rules solve?"</div><div class="ans"><b>Model:</b> They reconcile verificationism with the existence of unobservable theoretical terms, keeping them scientifically respectable by linking them to measurement operations.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">With meaning secured, the positivists could describe the <i>shape</i> of a theory — and a grand vision of one unified science.</div>
+
+      <div class="card"><div class="top"><span class="cnum">6</span><h4>Deductive-nomological model</h4><span class="who">The structure</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A theory is a logical system; explanation = deducing the event from a general law plus initial conditions. Predictions and explanations share this deductive form.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Theories are <b>linguistic structures</b> — statements plus their logical relations, ideally formalised so conclusions follow from axioms. Explanation is the <i>subsumption</i> of an event under a covering law.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"All copper expands when heated; this is copper, heated → it expands." Knowing force and mass, deduce acceleration.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What does it mean to say a theory has a 'logical backbone'?"</div><div class="ans"><b>Model:</b> It is formalised so that some statements deduce from others (D-N structure), allowing explanation and prediction as logical derivations — the positivist ideal of rational reconstruction.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">7</span><h4>Unified science &amp; reduction</h4><span class="who">Physics on top</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">All sciences share one method and one language; higher sciences reduce to lower via bridge laws (psychology → biology → chemistry → physics).</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Reduction = deducing a higher-level theory from a lower one plus bridge laws. "Unification" in practice meant the <i>annexation</i> of all sciences by physics. A field that won't fit is simply "not yet real science."</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Thermodynamics deduced from statistical mechanics via the bridge law "temperature = mean kinetic energy."</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "How does behaviourism illustrate the limits of unified science?"</div><div class="ans"><b>Model:</b> Behaviourism tried to obey the demand for purely observable (stimulus–response) statements; its failure suggests psychology does not reduce cleanly to a physicalist nomological frame — unification is not such a good idea.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">One last firewall let positivists ignore the messy human side of science entirely — and it will be a major target later.</div>
+
+      <div class="card"><div class="top"><span class="cnum">8</span><h4>Context of justification vs. discovery</h4><span class="who">The firewall</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A sharp split between how a theory is rationally <i>assessed</i> (justification: logic, evidence) and the human process of <i>inventing</i> it (discovery: psychology, history, accident).</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Philosophy of science studies <i>only</i> justification. Whether Einstein had his idea over coffee or jogging is irrelevant to its validity — that belongs to psychologists. This lets positivism "rationally reconstruct" finished science and ignore its real history.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Kekulé dreaming the benzene ring (discovery) has no bearing on whether the structure is correct (justification).</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why is the justification/discovery split so convenient for positivism — and who attacks it?"</div><div class="ans"><b>Model:</b> It quarantines social, historical and psychological factors as irrelevant to validity. Kuhn dismantles it: criteria of justification themselves change with the paradigm, so discovery and justification cannot be cleanly separated.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">9</span><h4>Cumulative progress &amp; scientism</h4><span class="who">Onward and upward</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Science grows by amassing objective facts and stitching them into ever-larger logical theories. Faith in this knowledge powering social benefit is "scientism" (with technology, "technocracy").</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Because all sciences are just observation statements, there are no deep qualitative breaks — facts simply <i>add up</i>. (A medieval astronomer's observations are as valid as today's, even if his theory was wrong.) This is exactly the picture Kuhn and Popper will deny.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">The image of knowledge as bricks laid steadily on a growing wall.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "State the positivist view of progress and one objection to it."</div><div class="ans"><b>Model:</b> Progress is the cumulative stacking of objective facts. Objection: Popper and Kuhn show data are theory-laden, so accepted "facts" get reinterpreted in revolutions — growth is not simple accumulation.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Notice the single beam holding the entire structure up: that <b>neutral, theory-free observation is possible</b>. Branch 2 is the story of four thinkers sawing through exactly that beam.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANCH 2 ============ -->
+<section class="branch" id="b2" style="--bc:var(--b2);--bc-d:var(--b2d);--bc-bg:rgba(215,106,106,.08)">
+  <div class="wrap">
+    <div class="branch-head">
+      <div class="branch-num">2</div>
+      <div>
+        <span class="sub">The Cracks · crimson</span>
+        <h3>The Collapse of Neutral Observation</h3>
+        <p>Four converging attacks — Wittgenstein, Sellars, Quine, Hanson — all reach one verdict: there is no pure, theory-free seeing. Pull that pillar and verification has nothing to stand on.</p>
+      </div>
+    </div>
+
+    <div class="bridge">The first crack comes from a man who had helped build the wall — and then turned on his own work.</div>
+
+    <div class="cards">
+
+      <div class="card"><div class="top"><span class="cnum">10</span><h4>Picture theory of meaning</h4><span class="who">Early Wittgenstein</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">In the <i>Tractatus</i> (1921): language mirrors the world. A proposition's logical structure pictures the structure of a state of affairs.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This thrilled the Circle — it was philosophical backing for language hooking directly onto facts, the very link verificationism needs.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">A musical score mirrors a piece of music; a map is isomorphic with its landscape.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why did the early Wittgenstein appeal to positivists?"</div><div class="ans"><b>Model:</b> The picture theory guaranteed a fixed, context-free correspondence between propositions and facts — underwriting the idea of a neutral observation language.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">11</span><h4>Meaning is use / language games</h4><span class="who">Late Wittgenstein</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">In <i>Philosophical Investigations</i> (1953): a word's meaning is its use within a rule-governed social activity — a "language game," part of a "form of life."</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">He repudiates his earlier self: propositions are not isolated picture-facts tested one-by-one; they form an interconnected whole. Some games <i>make</i> facts rather than report them. This dissolves the fixed word–fact link verificationism assumed.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"Is there any coffee left?" plays the game of <i>requesting a cup</i> — you'd be startled by "Yes, about 123 ml."</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "How does 'meaning is use' threaten positivism?"</div><div class="ans"><b>Model:</b> If meaning lives in social practice, not a fixed term–object relation, then "observation language" cannot be the neutral, foundational measuring-stick positivism requires — opening the door to a social view of knowledge.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Wittgenstein loosened the link between word and world. Sellars now attacks something deeper — the very idea of a certain foundation <i>given</i> to the mind.</div>
+
+      <div class="card"><div class="top"><span class="cnum">12</span><h4>The Myth of the Given</h4><span class="who">Sellars</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">The (false) assumption that some mental states or sense-data are directly, privately, infallibly known and can serve as the self-justifying bedrock of knowledge.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Sellars's sleight-of-hand diagnosis: a <i>psychological</i> feeling of evidence is smuggled in as an <i>epistemological</i> foundation. Psychology already knew the trouble — introspection collapsed; subjects confabulate reasons for random behaviour (Nisbett &amp; Wilson, Wegner).</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">I feel certain I remember the Eiffel Tower — but I may never have been to Paris. The feeling is not infallible access.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What is the 'given' and why is it a myth?"</div><div class="ans"><b>Model:</b> The "given" is supposedly self-evident, incorrigible inner data grounding knowledge. It is a myth because mental reports are theory-laden and fallible — the feeling of certainty is not a foundation for science.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">13</span><h4>The Myth of Jones</h4><span class="who">Sellars's counter-fable</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A thought-experiment in which "Jones" invents talk of inner thoughts as a <i>theory</i> to predict behaviour — showing even first-person mental reports are theoretical, fallible, and learned, not directly given.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">If our talk of our own minds is a theory rather than a window, then <b>knowledge becomes irredeemably linguistic</b>: to know is to defend a claim before one's linguistic peers, not to inspect inner data (Rorty).</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Jones predicts others via hidden "inner speech," then applies it to himself — and the habit becomes our ordinary mental vocabulary.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What does the myth of Jones prove about self-knowledge?"</div><div class="ans"><b>Model:</b> That first-person reports, though often more reliable than third-person ones, are theory-laden and revisable — not private or infallible. There is no certain inner bedrock to anchor science.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Wittgenstein and Sellars worked on language and mind. Quine now strikes at the logical heart of empiricism itself — two "dogmas" the whole programme rests on.</div>
+
+      <div class="card"><div class="top"><span class="cnum">14</span><h4>Analytic / synthetic distinction</h4><span class="who">Quine, dogma #1</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Analytic = true by meaning ("a bachelor is unmarried"); synthetic = true by the world ("this book has ten chapters"). Quine argues no sharp line exists.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Positivism needs the split to keep observation and theory apart. But "meaning" can't be pinned down (synonymy, definition all fail); meaning is grounded in usage and context. So there are no purely analytic <i>or</i> purely observational statements — and thus <b>no pure neutral observation statements</b>.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Is "nothing travels faster than light" true by meaning or by the world? The boundary blurs.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why does attacking the analytic/synthetic distinction wound positivism?"</div><div class="ans"><b>Model:</b> Verification needs observation untainted by theory. If no statement is purely analytic or purely synthetic, the theory-free observation report cannot exist — verification loses its base.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">15</span><h4>Epistemological holism</h4><span class="who">Quine, dogma #2</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Statements face experience not one-at-a-time but only as a whole web; no statement is immune to revision, and none is wholly theory-independent.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">A single statement has no empirical content alone — words mean through their relations to other words. We confront the world with <i>whole theories</i>: they "face the tribunal of sense experience only as a corporate body." Knowledge is "a man-made fabric which impinges on experience only along the edges."</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">A surprising result needn't refute the target hypothesis — you might instead revise an auxiliary assumption deep in the web.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "State Quine's holism and its consequence for testing."</div><div class="ans"><b>Model:</b> Beliefs meet experience only as a system; in a clash, the whole web (not one isolated sentence) stands trial. Hence no statement can be tested in pure isolation — the second dogma falls.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">16</span><h4>Underdetermination (Quine-Duhem)</h4><span class="who">"The final nail"</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Evidence never forces one theory: any statement can be held true "if we make drastic enough adjustments elsewhere." Many theories fit the same data; theory choice is not settled by observation alone.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Duhem (1906) said the same: a discrepant result can be absorbed by tweaking the theory. This makes a mockery of verification — but beware overreach. Quine (1992) himself rejected the relativist reading: there's a continuum to fairly theory-independent observation, and not every choice is equally good.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">A failed prediction → blame faulty apparatus, a hidden variable, or an auxiliary law, instead of the core theory.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Does the Quine-Duhem thesis entail relativism?"</div><div class="ans"><b>Model:</b> It shows data underdetermine theory, so judgement is needed — but not that "anything goes." Quine insists logic/maths and core postulates resist casual rejection; underdetermination has been exaggerated.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Quine showed observation cannot be isolated. Hanson now makes the point you can <i>see</i> — quite literally.</div>
+
+      <div class="card"><div class="top"><span class="cnum">17</span><h4>Theory-ladenness of observation</h4><span class="who">Hanson</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Observation is shaped by prior theory and concepts. There is "no immaculate perception" — the <i>what</i> of the seen object is in the experience from the start.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Scientists start from data, but data are intelligible only within a theory. A theory is not assembled from neutral phenomena; it is "what makes it possible to observe phenomena as being of a certain sort" — it "puts phenomena into systems."</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Kepler (sun fixed) and Tycho (earth fixed) watch the same dawn — and, Hanson argues, literally see different things. "One does not first soak up an optical pattern and then clamp an interpretation on it."</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Use Kepler &amp; Tycho to explain theory-ladenness."</div><div class="ans"><b>Model:</b> Same retinal stimulation, different seeing, because each carries a different theory of the heavens. So observation cannot be the neutral umpire that confirms or refutes theories — the observation/theory line dissolves.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Together these four destroy the load-bearing beam of Branch 1. The crisis is now acute: <b>if there is no neutral observation, how can any rule demarcate science at all?</b> Popper steps forward with a daring repair.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANCH 3 ============ -->
+<section class="branch" id="b3" style="--bc:var(--b3);--bc-d:var(--b3d);--bc-bg:rgba(79,176,166,.08)">
+  <div class="wrap">
+    <div class="branch-head">
+      <div class="branch-num">3</div>
+      <div>
+        <span class="sub">The Rescue · teal</span>
+        <h3>Popper &amp; Falsificationism</h3>
+        <p>Popper accepts the damage but refuses to surrender demarcation. His move: drop verification, keep the line — relocate it to <i>falsifiability</i> and a ruthlessly critical attitude.</p>
+      </div>
+    </div>
+
+    <div class="bridge">Popper's starting point is an old wound positivism never healed: you cannot actually verify a universal law.</div>
+
+    <div class="cards">
+
+      <div class="card"><div class="top"><span class="cnum">18</span><h4>The problem of induction</h4><span class="who">The old wound</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">No number of confirming instances can prove a universal law, because the law covers an infinite domain — the next case could always falsify it.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Verification of general laws is therefore strictly impossible. This is the soft spot beneath the whole verificationist programme.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"All swans are white," confirmed a million times, is undone by swan number one-million-and-one turning out turquoise.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why can a universal law never be verified?"</div><div class="ans"><b>Model:</b> Because it ranges over a potentially infinite set of cases; finite confirmations cannot guarantee the next observation will conform. Induction can never be made certain.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">19</span><h4>Confirmation</h4><span class="who">Carnap's patch</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Carnap's softer alternative: not certainty but a <i>degree</i> of probability (0 to 1) that observations confer on a statement, via a hoped-for "logic of induction."</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">The idea: laws can be more or less confirmed even if never fully verified, supposedly solving the demarcation/verification problem. But the logical apparatus <i>never worked</i> — and Popper showed why.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"This drug works" assigned, say, a 0.85 confirmation given the trial data.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What was confirmation meant to fix, and did it?"</div><div class="ans"><b>Model:</b> It was meant to replace strict verification with graded probability so laws could remain meaningful. It failed: no workable inductive logic emerged, and confirmation can't be measured without knowing the unseen disconfirming cases.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Popper's genius was to flip the logic. If you can't prove a law, exploit the one thing logic <i>can</i> guarantee.</div>
+
+      <div class="card"><div class="top"><span class="cnum">20</span><h4>Falsification &amp; the logical asymmetry</h4><span class="who">Popper's linchpin</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A single counter-instance can conclusively refute a universal law, even though no number of instances can confirm it. Demarcation = <b>falsifiability</b>.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">The logic is <i>modus tollens</i>: if T → P, and not-P, then not-T. Induction is never certain; <b>deduction is</b>. So stop trying to confirm theories — try to <i>refute</i> them. A good theory says in advance what would make it false.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"If creationism is true, there should be no fossils." Fossils exist → the prediction fails. One turquoise swan refutes "all swans are white."</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Explain the asymmetry between verification and falsification."</div><div class="ans"><b>Model:</b> Confirming instances never logically secure a universal claim (induction), but one genuine counter-instance deductively refutes it (modus tollens). Falsification is logically decisive where verification is not.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">21</span><h4>Conjectures &amp; refutations / corroboration</h4><span class="who">The method</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Science = propose bold, improbable conjectures and try ruthlessly to refute them. Survivors are merely <b>corroborated</b> — never verified or proven; always revisable.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This inverts the value of theories: the more a theory <i>forbids</i> (the more improbable and testable), the better. Safe, probable truisms are nearly worthless. Knowledge is "piles driven into a swamp" — and even Newton was overturned by Einstein. Progress is like natural selection: unfit theories perish.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">"August in Amsterdam will be above freezing" — probable but uninformative. A bold relativity prediction risks far more, so tells us far more.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why is a bold, improbable theory better than a safe one?"</div><div class="ans"><b>Model:</b> Because empirical content = the number of possible falsifications. A bold theory forbids more, risks more, and so is more informative and more testable; safe truisms forbid little and teach little.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">22</span><h4>Demarcation by criticism &amp; anti-dogmatism</h4><span class="who">Science as attitude</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">The mark of science is not secure foundations but a critical, anti-dogmatic attitude: any claim is legitimate if it is refutable and exposed to merciless criticism.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Theories advertised as certain and immune to refutation are pseudo-science. Popper's targets: Marx and Freud (endless post-hoc explanations) and political "historicism" (Hegel, Marx) that claims the immutable laws of history and tends to totalitarianism. Criticism is as vital for democracy as for science.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Freudian theory can explain a behaviour <i>and</i> its opposite after the fact — hence unfalsifiable, hence (for Popper) pseudo-science.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "On what grounds does Popper call psychoanalysis pseudo-science?"</div><div class="ans"><b>Model:</b> It is unfalsifiable — it accommodates any outcome with post-hoc explanation and forbids nothing. Lacking refutability, it fails Popper's demarcation criterion regardless of its insight.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">A beautiful rescue — but it describes a science no real scientist practises. The cracks of Branch 2 reach Popper too.</div>
+
+      <div class="card"><div class="top"><span class="cnum">23</span><h4>Ad hoc hypotheses &amp; the problems with falsification</h4><span class="who">Where it breaks</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">An <i>ad hoc</i> hypothesis is a patch added only to save a theory from refutation, with no new testable content. Strict falsificationism founders because real scientists routinely patch rather than reject.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">When a prediction fails, scientists blame apparatus or add mechanisms — and often this stubbornness <i>succeeds</i>. There aren't always rival theories to switch to. And (Lakatos) since there are no indubitable observations, there are no hard rules for when a theory <i>must</i> go. With theory-ladenness, theories partly make their own facts — so facts can't be the neutral umpire falsification needs. <b>Strict falsification cannot be the demarcation criterion either.</b></div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Anomalies in Uranus's orbit didn't refute Newton — astronomers posited an unseen planet and found Neptune.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Give two reasons strict falsification fails as a demarcation criterion."</div><div class="ans"><b>Model:</b> (1) Successful scientists rescue good theories with auxiliary hypotheses rather than rejecting them, often fruitfully; (2) theory-ladenness means observations are not theory-neutral, so they cannot decisively refute a theory. When a method contradicts successful practice, the method is wrong.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Both verification and falsification have now failed. The stage is set for the thinker who stops trying to <i>fix</i> demarcation and instead replaces the entire picture of science with something historical and social.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANCH 4 ============ -->
+<section class="branch" id="b4" style="--bc:var(--b4);--bc-d:var(--b4d);--bc-bg:rgba(169,143,214,.08)">
+  <div class="wrap">
+    <div class="branch-head">
+      <div class="branch-num">4</div>
+      <div>
+        <span class="sub">The Earthquake · violet</span>
+        <h3>Kuhn on Paradigms &amp; Revolutions</h3>
+        <p>Kuhn moves the centre of gravity from the observed object to the knowing <i>community</i>. Science becomes historical, social, and paradigm-bound — and demarcation is abandoned, with relativism looming.</p>
+      </div>
+    </div>
+
+    <div class="bridge">Kuhn's revolutionary act was simple: he put <b>history</b> at the heart of science — and history will not let you keep a timeless rule.</div>
+
+    <div class="cards">
+
+      <div class="card"><div class="top"><span class="cnum">24</span><h4>A role for history &amp; the trap of presentism</h4><span class="who">Kuhn's opening</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def"><b>Presentism</b>: judging past science as "real" only when it matches what we now believe true — a circular standard. Kuhn rejects it.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Studying history, Kuhn found myth and reason tangled (Newton the physicist <i>and</i> the mystic). If we refuse presentism — since we too may be wrong — we must admit rationality is tied to context, place and time. That admission is already the death of a timeless demarcation criterion.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Calling alchemy "non-science" only because chemistry won presumes today's verdict is final.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What is presentism and why does Kuhn reject it?"</div><div class="ans"><b>Model:</b> It defines real science by present truth, judging the past by our standards. Kuhn rejects it as circular: we may be as wrong as our predecessors, so rationality must be understood in its historical context.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">25</span><h4>Paradigm</h4><span class="who">The master concept</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">The entire framework of a scientific community: theories <i>and</i> methods, instruments, vocabulary, exemplars, values, training, and social organisation. It decides what counts as a legitimate fact, method, and problem.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Far more than a theory. Communities can be as authoritarian as a church: a junior who can't reproduce canonical results is out of a job, not credited with a falsification. Because a paradigm is a whole worldview, paradigms cannot coexist — they succeed one another.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Newtonian mechanics was not just equations but a community's instruments, exemplar problems, and training.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "A paradigm is 'more than a theory.' Explain."</div><div class="ans"><b>Model:</b> It bundles theory with methods, instruments, exemplars, values and the social training of researchers; it constitutes what counts as data and as a legitimate problem — so it shapes perception and practice, not just belief.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">26</span><h4>Normal science, puzzle-solving &amp; exemplars</h4><span class="who">The everyday</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Routine research inside an unquestioned paradigm: refining measurements, extending the theory, mopping up detail — "puzzle-solving." Exemplars are the canonical model solutions trainees learn to reproduce.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Here the framework cannot be criticised; falsificationism would be counter-productive. Mastery is practical know-how (handling exemplars), more than explicit rules — which is why Kuhn likens paradigms to Wittgenstein's forms of life.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Measuring a physical constant to one more decimal place is puzzle-solving, not testing the paradigm.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why is normal science not falsificationist?"</div><div class="ans"><b>Model:</b> Normal science assumes the framework is correct and solves puzzles within it; failure reflects on the researcher, not the paradigm. Progress comes from precision and extension, so constant attempts to refute the framework would be counter-productive.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">27</span><h4>Anomaly → crisis → revolution</h4><span class="who">The cycle</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Accumulating anomalies (misfits the paradigm can't explain away) breed crisis; a revolution then replaces the old paradigm with a new one — by persuasion and propaganda, not neutral evidence.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">There is no rational rule for when an anomaly "must" count — it can be shelved for later. In crisis the old guard (careers built on the paradigm) clashes with a young guard promising new ways; rules loosen. The new paradigm has no results yet, so the fight is rhetorical. Embracing it is "a kind of conversion that can only be done on faith." A paradigm can't be abandoned without a replacement, or research would simply stop.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">The shift from Newtonian to relativistic/quantum physics — uprooting what had seemed complete and unshakeable.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Outline Kuhn's developmental cycle of science."</div><div class="ans"><b>Model:</b> Pre-paradigm (competing schools) → paradigm established → normal science (puzzle-solving) → anomalies accumulate → crisis → revolution (paradigm shift by persuasion) → new normal science. Repeat.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">28</span><h4>Gestalt switch</h4><span class="who">The texture of revolution</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Kuhn's analogy for a paradigm shift: like flipping an ambiguous figure, you switch wholesale and (more or less) voluntarily; neither view is inherently "more correct."</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">It captures why revolutions feel sudden and total rather than incremental, and why scientists across paradigms talk past each other — they are, in a sense, seeing different worlds.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">The duck–rabbit: you cannot see both at once; you flip between them.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Why does Kuhn use the Gestalt-switch metaphor?"</div><div class="ans"><b>Model:</b> To convey that paradigm change is a holistic reorganisation of perception, not a step-by-step rational inference — and that the two paradigms cannot be held or neutrally compared at once.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">29</span><h4>Incommensurability (→ relativism)</h4><span class="who">The explosive claim</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Rival paradigms share no common measure: their "facts" are paradigm-made, so there is no neutral standard to judge which is more progressive or rational.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">If facts are products of a paradigm, they cannot judge between paradigms; the engine of change is the <i>struggle between communities</i> over grants, jobs and journals — so <b>relativism seems to follow</b>. Kuhn was uneasy with this. In his 1970 postscript he softened it: rival groups can sometimes find translation rules, like an anthropologist understanding a foreign tribe without abandoning his own framework — paradigms as Wittgensteinian forms of life. So relativism may be held at bay.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Galileo's opponents refused to look through his telescope: following Aristotle, celestial and earthly laws differed, so his images simply weren't legitimate data — and no purely rational argument forced them to accept them.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "What is incommensurability and why does it threaten rationality?"</div><div class="ans"><b>Model:</b> Rival paradigms lack a shared, neutral set of facts or standards, so they cannot be rationally compared for empirical adequacy or progress. Theory choice then looks like persuasion, not proof — inviting relativism, which Kuhn later tried to limit via partial translation.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Kuhn has demolished the positivist dream: cumulative progress in a neutral observation language is a chimera. But if theory choice is "mob psychology," is rationality lost entirely? Branch 5 is the fight to say no.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANCH 5 ============ -->
+<section class="branch" id="b5" style="--bc:var(--b5);--bc-d:var(--b5d);--bc-bg:rgba(143,184,114,.08)">
+  <div class="wrap">
+    <div class="branch-head">
+      <div class="branch-num">5</div>
+      <div>
+        <span class="sub">The Aftermath · sage</span>
+        <h3>Salvaging Rationality after Kuhn</h3>
+        <p>Two reactions, then a settlement: Feyerabend embraces the chaos, Lakatos rescues a backward-looking rationality, and the naturalists (Laudan, Thagard, Giere) refound philosophy of science on how science is <i>actually</i> done.</p>
+      </div>
+    </div>
+
+    <div class="bridge">Kuhn left rationality looking like a crowd changing its mind. The first response tries to <i>rebuild</i> reason; let us start there, then meet its mirror image.</div>
+
+    <div class="cards">
+
+      <div class="card"><div class="top"><span class="cnum">30</span><h4>Research programme: hard core &amp; protective belt</h4><span class="who">Lakatos</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">The unit of appraisal is not a single theory but a <b>research programme</b>: an untouchable <i>hard core</i> of central theses shielded by an adjustable <i>protective belt</i> of auxiliary hypotheses.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This blends Kuhn's dogmatism (the core is protected) with Popper's hope for rationality. The "negative heuristic" forbids aiming refutation at the core; anomalies are absorbed by the belt — as long as the programme keeps anticipating novel facts.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Newtonian gravitation kept its core while adding the auxiliary "an unseen planet" — vindicated by discovering Uranus/Neptune.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Explain hard core vs protective belt."</div><div class="ans"><b>Model:</b> The hard core is the set of central, unrefuted theses; the protective belt is the adjustable auxiliary hypotheses that take the hits from anomalies, preserving the core while the programme develops.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">31</span><h4>Progressive vs degenerating programmes</h4><span class="who">Lakatos's verdict</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">A programme is <b>progressive</b> if its adjustments predict novel facts and open new research; <b>degenerating</b> if it only patches anomalies with ad hoc excuses that anticipate nothing new.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">This restores rationality <i>a posteriori</i>: we judge, looking back, which programme proved more fertile. So paradigm shifts aren't pure mob psychology — there's a rational reconstruction. The catch Lakatos admits: there's no precise measure of "empirical content," and we don't always have two programmes to compare.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">A programme that keeps inventing unconfirmed entities to dodge refutation is degenerating; one whose predictions keep panning out is progressive.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "How does Lakatos keep relativism at bay?"</div><div class="ans"><b>Model:</b> By judging whole programmes over time: progressive ones predict novel facts, degenerating ones merely patch. Rational, a-posteriori comparison is possible — partly salvaging Popperian fallibilism within Kuhnian dogmatism.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Where Lakatos rebuilds reason, his sparring partner gleefully tears down the very idea of method.</div>
+
+      <div class="card"><div class="top"><span class="cnum">32</span><h4>Methodological anarchism ("anything goes")</h4><span class="who">Feyerabend</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">There is — and should be — no demarcation criterion and no fixed method. "Anything goes." Progress often comes from <i>counter-induction</i>: pursuing ideas that clash with established theory and evidence.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Big science wins largely by controlling resources and manufacturing its own confirming evidence; rivals lack the means to produce data. So lack of confirmation is no mark against an idea — being counter-intuitive is desirable. Science is not essentially different from ideology; he urges separating <i>state and science</i> as we separated church and state. <b>His unanswered question</b>: why has science delivered such results while voodoo and witchcraft have not? That gap is fatal to pure relativism.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Feyerabend says even "voodoo, magic, alternative healing" deserve a try and maximum immunity from refutation.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "State Feyerabend's thesis and its fatal weakness."</div><div class="ans"><b>Model:</b> Methodological anarchism: no method, "anything goes," counter-induction drives progress. Weakness: he cannot explain why established science succeeds where pseudo-sciences fail — the very question later naturalism sets out to answer.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">Two extremes — rescue and revolt. The lasting settlement comes from a third path: stop legislating method from the armchair and study how successful science actually works.</div>
+
+      <div class="card"><div class="top"><span class="cnum">33</span><h4>Normative naturalism (problem-solving, not truth)</h4><span class="who">Laudan</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">There are no fixed principles of rationality; methods are fallible <i>if-then</i> means to cognitive goals, judged empirically by history. The aim of science is <b>solving problems</b>, not grasping absolute truth.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Redefining the goal as problem-solving lets Laudan drop a tangle of failed positivist commitments (correspondence truth, cumulative progress, theories-as-edifices). His diagnosis: positivism <i>perversely caused</i> relativism — when no universal criterion was found, philosophers wrongly abandoned objectivity altogether. Dispose of those "sins of the fathers" and underdetermination no longer means any theory is as good as any other.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Engineering tolerates looser proofs than pure maths because its cognitive goals differ — rationality is goal-relative.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "How does Laudan escape relativism?"</div><div class="ans"><b>Model:</b> By making science's aim problem-solving and treating methods as empirically testable means to cognitive goals. Changing standards reflect changing goals, not irrationality; progress = solving more problems, defusing "anything goes."</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="top"><span class="cnum">34</span><h4>The naturalistic turn — Thagard &amp; Giere</h4><span class="who">Cognition &amp; models</span></div>
+        <div class="body">
+          <div class="row"><div class="rk">Definition</div><div class="rv def">Philosophy of science abandons a-priori criteria and uses empirical findings from history, psychology and sociology. <b>Thagard</b>: a computational philosophy of science. <b>Giere</b>: science deals in <i>models</i>; rationality is instrumental — <b>perspectivism</b>.</div></div>
+          <div class="row"><div class="rk">Explain</div><div class="rv">Thagard shifts focus from <i>language</i> (laws as statements) to <i>cognitive process</i>, modelling scientists' reasoning with AI; he finds knowledge is procedural (rules, concepts, problem-solutions) and aims to derive norms from descriptive psychology. Giere: laws are heuristics for building models that fit the world with varying scope; rationality is goal-relative. His perspectivism is inspired by colour vision — <i>both objective and observer-dependent at once</i>.</div></div>
+          <div class="row"><div class="rk">Example</div><div class="rv eg">Giere explains how several models of the pendulum are constructed in classical physics — science as model-building, not law-stating.</div></div>
+          <div class="row"><div class="rk">In the exam</div><div class="rv"><div class="exam"><div class="qline"><b>Q:</b> "Explain Giere's perspectivism via colour vision."</div><div class="ans"><b>Model:</b> Colour is real yet depends on the observer's visual system; likewise scientific models capture the world genuinely but always from a perspective. So science is neither naively objective nor merely relative — a middle path between realism and relativism.</div></div></div></div>
+        </div>
+      </div>
+
+      <div class="bridge">And so the long argument lands. The dream of one timeless rule is gone — but the sensible lesson is not "anything goes." It is that science is a human, historical, communal craft, judged by how well it solves problems and predicts the new.</div>
+    </div>
+
+    <div class="takeaway">
+      <div class="lab">If you remember one sentence</div>
+      <p>Positivism bet everything on pure, neutral observation; thinker by thinker that bet was shown unpayable, the search for a single rule of science collapsed — and the mature verdict is not relativism but a humbler picture of science as a human, historical practice that earns trust by solving problems and risking bold predictions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 — MISTAKES ============ -->
+<section id="mistakes">
+  <div class="wrap">
+    <div class="sec-tag">2 · Common Student Mistakes</div>
+    <h2 class="sec-title">Where the exam will try to catch you</h2>
+    <p class="narr">These are the confusions that lose marks every year. Each is a place where two concepts <i>look</i> alike but play opposite roles in the story. Fix these and you protect the whole argument.</p>
+
+    <div style="margin-top:22px">
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Confusing verification with falsification (Vienna Circle vs Popper)</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">Both are "demarcation criteria" about meaning/testing, so they blur together.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">Verification (positivists) asks for confirming observations and treats unverifiable claims as <i>meaningless</i>. Falsification (Popper) says confirmation is worthless; only refutation is decisive, and unfalsifiable claims are <i>pseudo-science</i>, not meaningless. Opposite logic, different verdict.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Thinking Popper "solved" the problem</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">Falsification is elegant and intuitive, so students treat it as the chapter's happy ending.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">Strict falsification fails too: scientists rescue good theories with auxiliary hypotheses (often successfully), there isn't always a rival theory, and theory-ladenness means observations can't be the neutral umpire. Popper relocates demarcation but does not secure it.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Treating "theory-laden" as "made up" or "subjective opinion"</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">"Observation depends on theory" sounds like "facts are whatever you want."</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">Theory-ladenness means perception is <i>structured</i> by concepts and background knowledge (Kepler/Tycho), not that observation is arbitrary. It removes a neutral umpire; it does not license fantasy.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Assuming holism / underdetermination = full relativism</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">"Any statement can be held true" reads like "anything goes."</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">Quine himself rejected this: there's a continuum to fairly theory-independent observation, and core logic/maths resist casual rejection. Theory choice needs judgement, but not every choice is equally good. Examiners love this nuance.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Equating a paradigm with "a theory"</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">"Paradigm" is loosely used in everyday speech as a synonym for a big idea.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">A paradigm is a whole package: theory <i>plus</i> methods, instruments, exemplars, values, training and community. It decides what even counts as a fact — which is why it shapes perception and why rivals are incommensurable.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Mixing up Lakatos and Feyerabend</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">Both come "after Kuhn" and both talk about dogmatic cores and competition.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">They are opposites. Lakatos <i>rescues</i> rationality (progressive vs degenerating programmes); Feyerabend <i>abandons</i> it ("anything goes," counter-induction). One is the rebuilder, the other the demolisher.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Calling the Myth of Jones an attack on language itself</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">"Knowledge is irredeemably linguistic" sounds anti-language.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">It's the reverse: Sellars shows mental reports are <i>theoretical</i> (like language about the world), so knowledge is suspended in discourse and justified socially — not grounded in infallible inner data. It targets the <i>given</i>, not language.</span></div>
+        </div>
+      </div>
+
+      <div class="mistake">
+        <div class="mh"><span class="x">✕</span><h4>Reading the chapter as "science is irrational / discredited"</h4></div>
+        <div class="mb">
+          <div class="why"><span class="lab">Why it happens</span><span class="t">The collapse of demarcation feels like a defeat for science.</span></div>
+          <div class="fix"><span class="lab">Correct view</span><span class="t">The mature reading (Laudan, Giere) is the opposite: losing one timeless rule is the arrival of a <i>more human</i> philosophy of science. Rationality becomes instrumental and goal-relative, not absent. Never end an essay on naive relativism.</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TABLES ============ -->
+<section id="tables">
+  <div class="wrap">
+    <div class="sec-tag">Quick-Reference Tables</div>
+    <h2 class="sec-title">The argument at a glance</h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Master timeline — who broke what, and the colour-coded branch</caption>
+        <thead><tr><th>Thinker</th><th>Branch</th><th>Key move</th><th>Effect on demarcation</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vienna Circle</b></td><td><span class="tag" style="background:var(--b1d);color:var(--b1)">1 Dream</span></td><td>Verifiability = meaning; correspondence rules; unified science</td><td>Builds it: verification is the criterion</td></tr>
+          <tr><td><b>Wittgenstein (late)</b></td><td><span class="tag" style="background:var(--b2d);color:var(--b2)">2 Cracks</span></td><td>Meaning is use; language games</td><td>Erodes neutral observation language</td></tr>
+          <tr><td><b>Sellars</b></td><td><span class="tag" style="background:var(--b2d);color:var(--b2)">2 Cracks</span></td><td>Myth of the given; myth of Jones</td><td>Removes the certain mental foundation</td></tr>
+          <tr><td><b>Quine</b></td><td><span class="tag" style="background:var(--b2d);color:var(--b2)">2 Cracks</span></td><td>Two dogmas; holism</td><td>No theory-free observation statements</td></tr>
+          <tr><td><b>Duhem &amp; Quine</b></td><td><span class="tag" style="background:var(--b2d);color:var(--b2)">2 Cracks</span></td><td>Underdetermination</td><td>Data can't force one theory — verification mocked</td></tr>
+          <tr><td><b>Hanson</b></td><td><span class="tag" style="background:var(--b2d);color:var(--b2)">2 Cracks</span></td><td>Theory-ladenness (Kepler &amp; Tycho)</td><td>Observation can't neutrally judge theory</td></tr>
+          <tr><td><b>Popper</b></td><td><span class="tag" style="background:var(--b3d);color:var(--b3)">3 Rescue</span></td><td>Falsifiability; conjectures &amp; refutations</td><td>Revives it — then theory-ladenness breaks it</td></tr>
+          <tr><td><b>Kuhn</b></td><td><span class="tag" style="background:var(--b4d);color:var(--b4)">4 Quake</span></td><td>Paradigms; revolutions; incommensurability</td><td>Abandons it — relativism looms</td></tr>
+          <tr><td><b>Lakatos</b></td><td><span class="tag" style="background:var(--b5d);color:var(--b5)">5 After</span></td><td>Research programmes; progressive vs degenerating</td><td>Restores rationality a posteriori</td></tr>
+          <tr><td><b>Feyerabend</b></td><td><span class="tag" style="background:var(--b5d);color:var(--b5)">5 After</span></td><td>Methodological anarchism; "anything goes"</td><td>Rejects it entirely</td></tr>
+          <tr><td><b>Laudan</b></td><td><span class="tag" style="background:var(--b5d);color:var(--b5)">5 After</span></td><td>Normative naturalism; problem-solving</td><td>Escapes relativism via cognitive goals</td></tr>
+          <tr><td><b>Thagard / Giere</b></td><td><span class="tag" style="background:var(--b5d);color:var(--b5)">5 After</span></td><td>Computational &amp; model-based naturalism; perspectivism</td><td>Studies real science; instrumental rationality</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>The three rival demarcation criteria — head to head</caption>
+        <thead><tr><th></th><th>Verificationism</th><th>Falsificationism</th><th>Kuhn (anti-criterion)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Owner</b></td><td>Vienna Circle</td><td>Popper</td><td>Kuhn</td></tr>
+          <tr><td><b>Test of science</b></td><td>Can it be verified?</td><td>Can it be falsified?</td><td>None — paradigm decides</td></tr>
+          <tr><td><b>View of progress</b></td><td>Cumulative fact-stacking</td><td>Conjecture &amp; refutation (selection)</td><td>Revolutionary, non-cumulative</td></tr>
+          <tr><td><b>Status of facts</b></td><td>Neutral, given</td><td>Theory-laden but usable</td><td>Paradigm-made, incommensurable</td></tr>
+          <tr><td><b>Fails because</b></td><td>No neutral observation; can't verify laws</td><td>Scientists patch; theory-ladenness</td><td>Slides toward relativism</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Easily-confused pairs — keep them apart</caption>
+        <thead><tr><th>This…</th><th>…not this</th><th>The difference in one line</th></tr></thead>
+        <tbody>
+          <tr><td><b>Verification</b></td><td>Falsification</td><td>Seek confirming proof vs seek decisive refutation</td></tr>
+          <tr><td><b>Context of justification</b></td><td>Context of discovery</td><td>How a theory is assessed vs how it was invented</td></tr>
+          <tr><td><b>Analytic</b></td><td>Synthetic</td><td>True by meaning vs true by the world (Quine blurs the line)</td></tr>
+          <tr><td><b>Corroboration</b></td><td>Verification</td><td>Survived tests so far vs proven true (Popper rejects the latter)</td></tr>
+          <tr><td><b>Hard core</b></td><td>Protective belt</td><td>Untouchable central theses vs adjustable auxiliary hypotheses</td></tr>
+          <tr><td><b>Progressive</b></td><td>Degenerating</td><td>Predicts novel facts vs only patches anomalies</td></tr>
+          <tr><td><b>Normal science</b></td><td>Revolution</td><td>Puzzle-solving inside a paradigm vs replacing the paradigm</td></tr>
+          <tr><td><b>Lakatos</b></td><td>Feyerabend</td><td>Rescues rationality vs abandons it ("anything goes")</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="sec-tag">Final Exam Preparation Checklist</div>
+    <h2 class="sec-title">Can you do all of this before the exam?</h2>
+    <p class="narr">Tick each only when you can explain it aloud, in the context of the story — connecting it to what comes before and after.</p>
+
+    <div class="check-grid">
+
+      <div class="check-col" style="--bc:var(--b1)">
+        <h4>1 · The Dream</h4>
+        <div class="cc-sub">Logical Positivism</div>
+        <ul>
+          <li><span class="bx"></span>Define a demarcation criterion + the Vienna Circle's political stakes</li>
+          <li><span class="bx"></span>State the verifiability principle (meaningless vs false)</li>
+          <li><span class="bx"></span>Explain correspondence rules &amp; the unobservables problem</li>
+          <li><span class="bx"></span>Lay out the D-N model and unified science / reduction</li>
+          <li><span class="bx"></span>Explain justification vs discovery and why it's convenient</li>
+          <li><span class="bx"></span>Name the one load-bearing assumption (neutral observation)</li>
+        </ul>
+      </div>
+
+      <div class="check-col" style="--bc:var(--b2)">
+        <h4>2 · The Cracks</h4>
+        <div class="cc-sub">No neutral seeing</div>
+        <ul>
+          <li><span class="bx"></span>Contrast early vs late Wittgenstein (picture → use)</li>
+          <li><span class="bx"></span>Explain the myth of the given AND the myth of Jones</li>
+          <li><span class="bx"></span>State both of Quine's dogmas and holism</li>
+          <li><span class="bx"></span>Define Quine-Duhem underdetermination — and Quine's own limit on it</li>
+          <li><span class="bx"></span>Use Kepler &amp; Tycho to explain theory-ladenness</li>
+        </ul>
+      </div>
+
+      <div class="check-col" style="--bc:var(--b3)">
+        <h4>3 · The Rescue</h4>
+        <div class="cc-sub">Popper</div>
+        <ul>
+          <li><span class="bx"></span>State the problem of induction</li>
+          <li><span class="bx"></span>Explain the verification/falsification asymmetry (modus tollens)</li>
+          <li><span class="bx"></span>Explain why bold/improbable theories are better</li>
+          <li><span class="bx"></span>Give Popper's demarcation by criticism (Marx, Freud)</li>
+          <li><span class="bx"></span>Give TWO reasons strict falsification fails (ad hoc, theory-ladenness)</li>
+        </ul>
+      </div>
+
+      <div class="check-col" style="--bc:var(--b4)">
+        <h4>4 · The Earthquake</h4>
+        <div class="cc-sub">Kuhn</div>
+        <ul>
+          <li><span class="bx"></span>Define presentism &amp; why history kills timeless rules</li>
+          <li><span class="bx"></span>Explain "a paradigm is more than a theory"</li>
+          <li><span class="bx"></span>Describe normal science / puzzle-solving / exemplars</li>
+          <li><span class="bx"></span>Walk the anomaly → crisis → revolution cycle</li>
+          <li><span class="bx"></span>Explain incommensurability, the Gestalt switch &amp; Galileo's telescope</li>
+          <li><span class="bx"></span>Say how Kuhn tried to limit relativism (1970 postscript)</li>
+        </ul>
+      </div>
+
+      <div class="check-col" style="--bc:var(--b5)">
+        <h4>5 · The Aftermath</h4>
+        <div class="cc-sub">Salvaging reason</div>
+        <ul>
+          <li><span class="bx"></span>Explain hard core vs protective belt (Lakatos)</li>
+          <li><span class="bx"></span>Distinguish progressive vs degenerating programmes</li>
+          <li><span class="bx"></span>State Feyerabend's "anything goes" + its fatal gap</li>
+          <li><span class="bx"></span>Explain Laudan's problem-solving &amp; how it escapes relativism</li>
+          <li><span class="bx"></span>Explain Giere's perspectivism (colour-vision analogy)</li>
+        </ul>
+      </div>
+
+      <div class="check-col" style="--bc:var(--gold)">
+        <h4>★ The Whole Arc</h4>
+        <div class="cc-sub">Synthesis (the big essay)</div>
+        <ul>
+          <li><span class="bx"></span>Tell the story in 5 stages from memory, in order</li>
+          <li><span class="bx"></span>Name the assumption every critic targets (neutral observation)</li>
+          <li><span class="bx"></span>Argue: collapse of demarcation = relativism, OR a more human science?</li>
+          <li><span class="bx"></span>Connect it to psychology (positivist methods; behaviourism)</li>
+          <li><span class="bx"></span>Deliver the one-sentence takeaway cleanly under pressure</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="central" style="margin-top:34px">
+      <div class="lab">The essay examiners reward</div>
+      <div class="q">"The history of twentieth-century philosophy of science is the quest for a demarcation criterion — and its undoing." Discuss, tracing the argument from verification to Kuhn, and take a position on whether its collapse is the victory of relativism or the arrival of a more human science.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>The Long Argument</b> · Logical Positivism and its Failure · Study platform prepared for Sezen.</p>
+    <p style="margin-top:6px">Read the bridges, hold the five colours, and the whole chapter stays connected.</p>
+  </div>
+</footer>
+
+<script>
+// gentle staggered reveal
+const els=[...document.querySelectorAll('.card,.mistake,.tbl-wrap,.check-col,.central,.map,.takeaway,.branch-head')];
+els.forEach(e=>e.classList.add('rv-anim'));
+const io=new IntersectionObserver((ents)=>{
+  ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+els.forEach(e=>io.observe(e));
+
+// active nav highlight
+const secs=[...document.querySelectorAll('section[id]')];
+const links=[...document.querySelectorAll('.topbar nav a')];
+const navIO=new IntersectionObserver((ents)=>{
+  ents.forEach(en=>{
+    if(en.isIntersecting){
+      links.forEach(l=>l.style.color='');
+      const a=document.querySelector('.topbar nav a[href="#'+en.target.id+'"]');
+      if(a)a.style.color='var(--gold-soft)';
+    }
+  });
+},{rootMargin:'-30% 0px -65% 0px'});
+secs.forEach(s=>navIO.observe(s));
+</script>
+</body>
+</html>
